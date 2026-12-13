@@ -152,7 +152,7 @@ td:last-child:not(.education-major){padding-right:0;text-align:right}
 .music-table th{width:48%}
 .music-table tr.music-demo{border:0;padding:0}
 .music-table .music-demo td:last-child{padding:0;text-align:left}
-.music-group-photo{width:min(76%,800px);margin:16px auto 0}
+.music-group-photo{width:min(82%,42% + 140px,600px);margin:16px auto 0}
 .music-group-photo img{border-radius:12px;width:100%}
 
 /* CV */
@@ -255,7 +255,6 @@ html:not(.js) .print{display:none}
   .cv-contact{gap:5px 18px}
   .cv-eyebrow,.print{font-size:12px}
   .print{padding:0 10px}
-  .music-group-photo{width:94%}
   table,tbody,tr,td,th{display:block}
   table tr:not(.education-major-row){padding:22px 0}
   .education-table tr:not(.education-major-row){padding-bottom:0}
