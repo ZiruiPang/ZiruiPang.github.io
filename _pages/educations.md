@@ -1,6 +1,6 @@
 ---
 permalink: /educations/
-title: "Educations"
+title: "Education"
 author_profile: false
 ---
 

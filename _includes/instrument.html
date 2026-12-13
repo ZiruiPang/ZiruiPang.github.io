@@ -1,0 +1,8 @@
+{% assign chinese = false %}{% if page.lang == 'zh-CN' %}{% assign chinese = true %}{% endif %}
+<section class="instrument" hidden>
+  <div class="music-bar">
+    <h2 title="Salamander Grand Piano · Alexander Holm · CC BY 3.0">{% if chinese %}即兴演奏{% else %}At the piano{% endif %}</h2>
+    <button class="sound-switch" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="sound-label">{% if chinese %}播放示范{% else %}Play demo{% endif %}</span></button>
+  </div>
+  <div class="keyboard" role="group" aria-label="{% if chinese %}钢琴键盘{% else %}Piano keyboard{% endif %}"></div>
+</section>

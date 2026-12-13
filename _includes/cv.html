@@ -7,7 +7,7 @@
       {% if site.data.cv.pdf != empty %}
       <a class="cv-download" href="{{ site.data.cv.pdf | relative_url }}" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i> {% if cv_lang == 'zh' %}查看 PDF{% else %}View PDF{% endif %}</a>
       {% else %}
-      <span class="cv-pdf-pending"><i class="far fa-file-pdf" aria-hidden="true"></i> {% if cv_lang == 'zh' %}PDF 即将提供{% else %}PDF coming soon{% endif %}</span>
+      <button type="button" class="print">{% if cv_lang == 'zh' %}打印 / 保存为 PDF{% else %}Print / Save PDF{% endif %}</button>
       {% endif %}
     </div>
     <h1>{% if cv_lang == 'zh' %}{{ site.author.name_zh }} <span class="cv-name-secondary">{{ site.author.name }}</span>{% else %}{{ site.author.name }}{% endif %}</h1>

@@ -1,0 +1,24 @@
+{% assign author = site.author %}
+<section id="about-me" class="hero">
+  <div class="identity">
+    <p class="kicker"><span aria-hidden="true">✦</span>{% if zh %}香港科技大学（广州） · 博士研究生{% else %}PhD Student &nbsp;·&nbsp; HKUST-GZ{% endif %}</p>
+    <h1>{% if zh %}{{ author.name_zh }} <span lang="en">{{ author.name }}</span>{% else %}Zirui <em>Pang</em> <span lang="zh-CN">{{ author.name_zh }}</span>{% endif %}</h1>
+  </div>
+  <div class="portrait">
+    {% include orbit.html %}
+    <img src="{{ '/images/portrait-web.jpg' | relative_url }}" alt="{{ author.name }} · {{ author.name_zh }}" width="960" height="960" fetchpriority="high">
+  </div>
+  <div class="bio">
+    {{ intro | markdownify }}
+    <div class="contact">
+      <a class="email" href="mailto:{{ author.email }}" title="{{ author.email }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>{% if zh %}邮箱{% else %}Email{% endif %}
+      </a>
+      <a href="{{ author.googlescholar }}" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i>{% if zh %}谷歌学术{% else %}Google Scholar{% endif %}</a>
+      <a title="GitHub" href="https://github.com/{{ author.github }}"><i class="brand" aria-hidden="true">&#xf09b;</i>GitHub</a>
+      <a title="DBLP" href="{{ author.dblp }}"><i class="ai ai-dblp" aria-hidden="true"></i>DBLP</a>
+      <a title="LinkedIn" href="https://www.linkedin.com/in/{{ author.linkedin | uri_escape }}"><i class="brand" aria-hidden="true">&#xf08c;</i>LinkedIn</a>
+    </div>
+  </div>
+</section>
+{% include controls.html %}

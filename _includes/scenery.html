@@ -1,0 +1,9 @@
+<div class="scenery" aria-hidden="true">
+  <div class="panorama">
+    <img src="{{ '/images/scenery/sky.webp' | relative_url }}" class="sky" alt="" fetchpriority="high">
+    <canvas id="aurora"></canvas>
+    <canvas id="stars"></canvas>
+    {% for i in (0..2) %}<img src="{{ '/images/scenery/ridge-' | append: i | append: '.webp' | relative_url }}" class="ridge" alt="">{% endfor %}
+    {% for i in (0..2) %}<img src="{{ '/images/scenery/forest-' | append: i | append: '.webp' | relative_url }}" class="forest" alt="">{% endfor %}
+  </div>
+</div>
