@@ -107,12 +107,12 @@
   });
   document.querySelectorAll(".inner .paper-box,.cv-section,.inner table tbody,.inner>ul,.instrument,.music-group-photo,.topics>div").forEach(e=>entries.observe(e));
 
-  // A luminous line drawing varies by section. Music responds to played notes.
+  // Music draws its own spectrum from the piano output.
   const canvas=document.querySelector(".signal canvas");
-  if(!canvas)return;
+  if(!canvas || document.getElementById("piano-score"))return;
   const ctx=canvas.getContext("2d");
   const mode=[...nav.querySelectorAll("a")].indexOf(current);
-  let w,h,phase=0,frameId=0,last=0,isVisible=false,pulse=0;
+  let w,h,phase=0,frameId=0,last=0,isVisible=false;
   const {sin,cos,PI}=Math;
   function draw(){
     ctx.clearRect(0,0,w,h);
@@ -135,7 +135,6 @@
         case 2: y=57*cos(r*1.6+v*3+t)+21*sin(r*.75-t*.64);break;
         case 3: y=45*sin(8*u+v*3+t)*sin(3.4*u-t*.36)+36*v;break;
         case 4: y=35*cos(4*u+v*2+t)+34*sin(10*u+v*3-.5*t);break;
-        case 5: y=(48+25*pulse)*sin(13*u+v*1.8+t*2)*sin(6*u+v+t*.45)+v*22;break;
         default:y=51*cos(6*u+t+v*2)+29*v;
       }
       return [w*start+length*u,center+spread*y];
@@ -161,7 +160,7 @@
     if(!isVisible||document.hidden)return;
     if(now-last>=39||calm()){
       if(!calm())phase+=Math.min(.09,(now-last)/1000)*.53;
-      last=now;pulse*=.89;draw();
+      last=now;draw();
     }
     if(!calm())frameId=requestAnimationFrame(frame);
   }
@@ -176,5 +175,4 @@
   }).observe(canvas);
   document.addEventListener("visibilitychange",wake);
   document.addEventListener("palettechange",draw);
-  document.addEventListener("pianonote",()=>{if(!calm())pulse=1});
 })();

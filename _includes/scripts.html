@@ -6,6 +6,7 @@
 {% endif %}
 {% if page.url contains '/music/' %}
 <script id="piano-score" data-samples="{{ '/assets/audio/grand/' | relative_url }}" type="application/json">{{ site.data.sun_excerpt | jsonify }}</script>
+<script src="{{ '/assets/js/spectrum.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/piano.js' | relative_url }}" defer></script>
 {% endif %}
 {% if page.url == home %}

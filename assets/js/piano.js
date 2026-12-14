@@ -8,6 +8,8 @@
   const sheet=document.getElementById("piano-score");
   const score=JSON.parse(sheet.textContent);
   const buffers=new Map();
+  // MIDI tracks are right and left hand, including notes where the hands cross.
+  const handGain=[1.18,.76];
   let audio, master, bus, running=false, timer, index, cycleStart;
   const cache=new Map(), flashes=new Map(), held=new Map();
   const cue=label.textContent;
@@ -20,6 +22,7 @@
       const compressor=audio.createDynamicsCompressor();
       compressor.threshold.value=-14;
       master.connect(compressor).connect(audio.destination);
+      document.dispatchEvent(new CustomEvent("pianooutput",{detail:compressor}));
     }
     if(audio.state==="suspended")audio.resume();
   }
@@ -78,38 +81,32 @@
     source.start(at,offset*rate);
     source.stop(at+duration+release*7);
   }
-  // Events use [onset relative to the excerpt in ms, MIDI key, velocity, length in ms].
+  // Events use [onset relative to the excerpt in ms, MIDI key, velocity, length in ms, hand].
   function schedule(){
     if(!running)return;
-    const now=audio.currentTime, period=score.durationMs/1000;
-    if(now-cycleStart>=period){
-      cycleStart+=Math.floor((now-cycleStart)/period)*period;
-      index=0;
-    }
-    while(true){
-      const onset=Math.max(0,score.notes[index][0]);
+    const now=audio.currentTime;
+    while(index<score.notes.length){
+      const onset=score.notes[index][0];
       const when=cycleStart+onset/1000;
       if(when>now+.20)break;
       const at=Math.max(when,now);
       const chord=[], target=bus;
       do{
-        const [start,midi,velocity,length]=score.notes[index++];
+        const [start,midi,velocity,length,hand]=score.notes[index++];
         const duration=cycleStart+(start+length)/1000-at;
         const offset=at-cycleStart-start/1000;
         if(duration>.015){
-          note(midi,velocity/96,at,true,duration,Math.max(0,offset));
+          note(midi,handGain[hand]*velocity/96,at,true,duration,Math.max(0,offset));
           chord.push([midi,duration*1000]);
         }
-      }while(index<score.notes.length && Math.max(0,score.notes[index][0])===onset);
+      }while(index<score.notes.length && score.notes[index][0]===onset);
       // Paint all notes in one chord within the same frame.
       setTimeout(()=>{
         if(target===bus && running)for(const [pitch,ms] of chord)show(pitch,ms);
       },Math.max(0,(at-audio.currentTime)*1000));
-      if(index===score.notes.length){
-        index=0;
-        cycleStart+=period;
-      }
     }
+    // Let the last chord decay instead of jumping back into the opening arpeggio.
+    if(now>=cycleStart+score.durationMs/1000+.7)return stop();
     timer=setTimeout(schedule,60);
   }
   function stop(){
