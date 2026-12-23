@@ -1,1 +1,2 @@
-bundle exec jekyll liveserve
+#!/usr/bin/env bash
+bundle exec jekyll serve --livereload

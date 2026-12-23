@@ -1,38 +1,50 @@
 (function () {
   "use strict";
-  var zh = /^zh/i.test(document.documentElement.lang || "");
   var root = document.getElementById("publication-results");
   if (!root) return;
-  var search = root.querySelector(".publication-search");
   var input = document.getElementById("publication-query");
   var clear = document.getElementById("publication-search-clear");
   var status = document.getElementById("publication-search-status");
   var empty = document.getElementById("publication-search-empty");
+  if (!input) return;
+
   var groups = [];
   var papers = [];
-  var group;
-  Array.prototype.forEach.call(root.children, function (element) {
-    if (element.classList.contains("publication-year")) {
-      group = { heading: element, papers: [] };
-      groups.push(group);
-    } else if (element.classList.contains("paper-box")) {
-      var text = (group ? group.heading.textContent + " " : "") + element.textContent;
-      var paper = { element: element, text: text.toLowerCase().replace(/\s+/g, " ") };
+
+  Array.prototype.forEach.call(root.querySelectorAll(".pub-year-group"), function (groupEl) {
+    var yearName = groupEl.getAttribute("data-year") || "";
+    var headingEl = groupEl.querySelector(".pub-year-heading");
+    var navEl = root.querySelector('.pub-year-nav[data-year-nav="' + yearName + '"]');
+    var group = { element: groupEl, heading: headingEl, nav: navEl, papers: [] };
+    Array.prototype.forEach.call(groupEl.querySelectorAll(".pub-item-wrapper"), function (itemEl) {
+      // Ensure lazy images resolve their src immediately so filtered results always display covers
+      Array.prototype.forEach.call(itemEl.querySelectorAll("img.lazy[data-src]"), function (img) {
+        if (img.getAttribute("data-src")) {
+          img.setAttribute("src", img.getAttribute("data-src"));
+        }
+      });
+      var text = (yearName + " " + itemEl.textContent).toLowerCase().replace(/\s+/g, " ");
+      var paper = { element: itemEl, text: text };
       papers.push(paper);
-      if (group) group.papers.push(paper);
-    }
+      group.papers.push(paper);
+    });
+    groups.push(group);
   });
-  function removeHighlights(element) {
-    Array.prototype.forEach.call(element.querySelectorAll("mark.search-match"), function (mark) {
+
+  function removeHighlights(container) {
+    Array.prototype.forEach.call(container.querySelectorAll("mark.search-match"), function (mark) {
       mark.parentNode.replaceChild(document.createTextNode(mark.textContent), mark);
     });
-    element.normalize();
+    container.normalize();
   }
+
   function highlight(element, terms) {
-    if (!terms.length) return;
+    if (!terms.length || !element) return;
     var walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, {
       acceptNode: function (node) {
-        return node.parentElement.closest("script, style, mark") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+        return node.parentElement.closest("script, style, mark")
+          ? NodeFilter.FILTER_REJECT
+          : NodeFilter.FILTER_ACCEPT;
       }
     });
     var nodes = [];
@@ -70,11 +82,14 @@
       node.parentNode.replaceChild(fragment, node);
     });
   }
+
   function filter() {
     var query = input.value.trim().toLowerCase();
     var terms = query.split(/\s+/).filter(Boolean);
     var count = 0;
-    removeHighlights(root);
+
+    groups.forEach(function (g) { removeHighlights(g.element); });
+
     papers.forEach(function (paper) {
       var matches = terms.every(function (term) { return paper.text.indexOf(term) !== -1; });
       paper.element.hidden = !matches;
@@ -83,16 +98,21 @@
         highlight(paper.element, terms);
       }
     });
+
     groups.forEach(function (group) {
-      group.heading.hidden = !group.papers.some(function (paper) { return !paper.element.hidden; });
-      if (!group.heading.hidden) highlight(group.heading, terms);
+      var anyVisible = group.papers.some(function (p) { return !p.element.hidden; });
+      group.element.hidden = !anyVisible;
+      if (group.nav) group.nav.hidden = !anyVisible;
+      if (anyVisible && group.heading) highlight(group.heading, terms);
     });
+
     status.textContent = query
-      ? (zh ? count + " / " + papers.length + " 篇论文" : count + " of " + papers.length + " publications")
-      : (zh ? papers.length + " 篇论文" : papers.length + " publications");
+      ? count + " of " + papers.length + " publications"
+      : papers.length + " publications";
     clear.hidden = input.value.length === 0;
     empty.hidden = count !== 0;
   }
+
   input.addEventListener("input", filter);
   clear.addEventListener("click", function () {
     input.value = "";
@@ -105,6 +125,6 @@
       filter();
     }
   });
-  search.hidden = false;
+
   filter();
 })();

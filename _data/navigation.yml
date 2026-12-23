@@ -1,21 +1,13 @@
-main:
-  - title: "About Me"
-    url: "/"
-
-  - title: "Publications"
-    url: "/publications/"
-
-  - title: "Education"
-    url: "/educations/"
-
-  - title: "Internships"
-    url: "/internships/"
-
-  - title: "Services"
-    url: "/services/"
-
-  - title: "Music"
-    url: "/music/"
-
-  - title: "CV"
-    url: "/cv/"
+pages:
+- name: Home
+  url: /
+- name: Publications
+  url: /publications
+- name: Experience
+  url: /experience
+- name: Service
+  url: /service
+- name: Music
+  url: /music
+- name: CV
+  url: /cv

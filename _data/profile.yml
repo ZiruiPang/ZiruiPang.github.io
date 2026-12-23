@@ -1,0 +1,120 @@
+primary_name: "Zirui Pang"
+secondary_name: "庞梓瑞"
+navbar_name: "Zirui Pang"
+
+positions:
+- logo: /assets/images/badges/hkust-gz.png
+  name: Ph.D. Student, HKUST (Guangzhou)
+- name: Data Science & Analytics Thrust, Info Hub
+
+email: "zpang112@connect.hkust-gz.edu.cn"
+cv_link: /assets/files/Zirui_Pang_CV.pdf
+gscholar: L9GRttsAAAAJ
+github: ZiruiPang
+dblp: https://dblp.org/pid/83/1131
+
+short_bio_text_justify: false
+short_bio: >-
+  <p>
+    I am a first-year Ph.D. student in the Data Science and Analytics Thrust, Info Hub, at the
+    <strong>Hong Kong University of Science and Technology (Guangzhou)</strong>. I joined in Spring 2026 and am advised by
+    <a href="https://zixinzh.github.io/homepage" target="_blank">Asst. Prof. Zixin Zhong</a> and
+    <a href="https://sites.google.com/ucsc.edu/jiahengwei" target="_blank">Asst. Prof. Jiaheng Wei</a>.
+  </p>
+  <p>
+    My research focuses on <strong>LLM Unlearning</strong>, <strong>Agentic Reinforcement Learning</strong>, and <strong>Embodied AI</strong>.
+    Previously, I received my M.S. in Predictive Analytics &amp; Risk Management from the <strong>University of Illinois Urbana-Champaign (UIUC)</strong>
+    and my B.S. in Data Science and Big Data Technology from the <strong>Central University of Finance and Economics (CUFE)</strong>.
+  </p>
+  <p class="mb-2">
+    Beyond research, I love <a href="/music">music &amp; choral composition</a> — I served as piano accompanist, tenor vocalist, and composer with the
+    <a href="https://space.bilibili.com/1645566770" target="_blank">Central University of Finance and Economics Choir</a>.
+  </p>
+
+portrait_url: /assets/images/photos/portrait.jpg
+portrait_caption: "Zirui Pang (庞梓瑞)"
+
+research_interests:
+- title: LLM Unlearning
+  icon: /assets/images/topics/unlearn.svg
+  question: How can a language model selectively forget specific knowledge?
+- title: Agentic RL
+  icon: /assets/images/topics/agent.svg
+  question: How can reinforcement learning make agent training more efficient?
+- title: Embodied AI
+  icon: /assets/images/topics/embodied.svg
+  question: How can high-quality data improve a robot’s physical capabilities?
+
+education:
+- name: Hong Kong University of Science and Technology (Guangzhou)
+  logo: /assets/images/badges/hkust-gz.png
+  degree: Ph.D. Student · Data Science and Analytics
+  note: "Advisors: Asst. Prof. Zixin Zhong & Asst. Prof. Jiaheng Wei"
+  location: Guangzhou, China
+  position: >-
+    Data Science and Analytics <br/>
+    Ph.D. Student (Advisors: Zixin Zhong &amp; Jiaheng Wei)
+  date: Jan. 2026 - Present
+- name: University of Illinois Urbana-Champaign
+  logo: /assets/images/badges/uiuc.png
+  degree: M.S. · Predictive Analytics & Risk Management
+  note: ""
+  location: Illinois, USA
+  position: >-
+    Predictive Analytics &amp; Risk Management <br/>
+    M.S. Student
+  date: Aug. 2024 - Dec. 2025
+- name: Central University of Finance and Economics
+  logo: /assets/images/badges/cufe.png
+  degree: B.S. · Data Science and Big Data Technology
+  note: ""
+  location: Beijing, China
+  position: >-
+    Data Science and Big Data Technology <br/>
+    B.S. Student
+  date: Sep. 2019 - Jun. 2023
+
+experience:
+- name: Hong Kong University of Science and Technology (Guangzhou)
+  url: https://www.hkust-gz.edu.cn/
+  logo: /assets/images/badges/hkust-gz.png
+  role: Research Assistant
+  location: Guangdong, China
+  summary: "Focused on developing more effective and safer LLM unlearning methods."
+  position: Research Assistant · Guangdong, China
+  date: Dec. 2024 - Dec. 2025
+- name: IRisk Lab, University of Illinois Urbana-Champaign
+  logo: /assets/images/badges/uiuc.png
+  role: Research Assistant
+  location: Illinois, USA
+  summary: "Focused on developing and maintaining a risk assessment model by predicting customer repayment dates."
+  position: Research Assistant · Illinois, USA
+  date: Aug. 2024 - Dec. 2024
+- name: iFlytek (科大讯飞)
+  url: https://www.iflytek.com/cn/
+  logo: /assets/images/badges/iflytek.png
+  role: Assistant Software Development Engineer
+  location: Anhui, China
+  summary: "Focused on developing and maintaining Apache Hudi data lake functionality for the Odeon platform."
+  position: Assistant Software Dev. Engineer · Anhui, China
+  date: Feb. 2022 - Apr. 2022
+
+service_groups:
+- category: Reviewer
+  icon: fas fa-book-open
+  items:
+  - title: International Conference on Learning Representations (ICLR)
+    detail: Conference Reviewer
+    date: ""
+- category: Teaching Assistant
+  icon: fas fa-chalkboard-teacher
+  items:
+  - title: UFUG2601 C++ Programming
+    detail: Hong Kong University of Science and Technology (Guangzhou)
+    date: Fall 2026
+- category: Volunteer
+  icon: fas fa-hands-helping
+  items:
+  - title: CCF YOCSEF Guangzhou Workshop 0905
+    detail: Academic Workshop Volunteer
+    date: "2026"

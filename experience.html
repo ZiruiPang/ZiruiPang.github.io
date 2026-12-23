@@ -1,0 +1,67 @@
+---
+layout: default
+title : Experience
+navbar_title: Experience
+---
+
+<div class="card border-0 shadow-sm bg-white mt-3">
+    <div class="card-body p-4 p-md-5">
+        <h2 class="mb-4">Education</h2>
+        {% for item in site.data.profile.education %}
+        <div class="d-flex align-items-start {% unless forloop.last %}pb-3 mb-3 border-bottom{% endunless %}">
+            <div class="mr-3 flex-shrink-0 d-flex align-items-center justify-content-center rounded-lg border bg-white" style="width: 46px; height: 46px; padding: 5px;">
+                <img src="{{ item.logo | relative_url }}" alt="{{ item.name }}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex-grow-1">
+                <div class="d-flex flex-wrap justify-content-between align-items-baseline">
+                    <h6 class="mb-1 font-weight-bold text-dark">{{ item.name }}</h6>
+                    <span class="small text-muted no-break"><em>{{ item.date }}</em></span>
+                </div>
+                <div class="d-flex flex-wrap justify-content-between align-items-baseline">
+                    <div class="small text-dark">{{ item.degree }}</div>
+                    {% if item.location and item.location != "" %}
+                    <div class="small text-muted no-break">{{ item.location }}</div>
+                    {% endif %}
+                </div>
+                {% if item.note and item.note != "" %}
+                <div class="small text-muted mt-1">{{ item.note }}</div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm bg-white mt-3 mb-4">
+    <div class="card-body p-4 p-md-5">
+        <h2 class="mb-4">Internship</h2>
+        {% for item in site.data.profile.experience %}
+        <div class="d-flex align-items-start {% unless forloop.last %}pb-3 mb-3 border-bottom{% endunless %}">
+            <div class="mr-3 flex-shrink-0 d-flex align-items-center justify-content-center rounded-lg border bg-white" style="width: 46px; height: 46px; padding: 5px;">
+                <img src="{{ item.logo | relative_url }}" alt="{{ item.name }}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+            </div>
+            <div class="flex-grow-1">
+                <div class="d-flex flex-wrap justify-content-between align-items-baseline">
+                    <h6 class="mb-1 font-weight-bold">
+                        {% if item.url %}
+                        <a href="{{ item.url }}" target="_blank" class="text-dark">{{ item.name }}</a>
+                        {% else %}
+                        <span class="text-dark">{{ item.name }}</span>
+                        {% endif %}
+                    </h6>
+                    <span class="small text-muted no-break"><em>{{ item.date }}</em></span>
+                </div>
+                <div class="d-flex flex-wrap justify-content-between align-items-baseline">
+                    <div class="small text-dark">{{ item.role }}</div>
+                    {% if item.location and item.location != "" %}
+                    <div class="small text-muted no-break">{{ item.location }}</div>
+                    {% endif %}
+                </div>
+                {% if item.summary and item.summary != "" %}
+                <div class="small text-muted mt-1">{{ item.summary }}</div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>

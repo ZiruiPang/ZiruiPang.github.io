@@ -1,0 +1,79 @@
+---
+layout: default
+title : Music
+navbar_title: Music
+---
+
+<div class="card border-0 shadow-sm bg-white mt-3 position-relative overflow-hidden">
+    <div class="signal"><canvas aria-hidden="true"></canvas></div>
+    <div class="card-body p-4 p-md-5 position-relative" style="z-index: 1;">
+        <h2 class="mb-3">Music</h2>
+        <p class="text-muted mb-4" style="max-width: 780px; line-height: 1.7;">
+            During my undergraduate studies, I maintained a long-term collaboration with the
+            <a href="https://space.bilibili.com/1645566770" target="_blank">Central University of Finance and Economics Choir</a>.
+            Serving as both the choir's <strong>piano accompanist</strong> and a <strong>tenor vocalist</strong>, I also composed several musical works.
+        </p>
+
+        <div class="table-responsive mb-0">
+            <table class="table music-works-table mb-0">
+                <tbody>
+                    <tr>
+                        <td class="py-3 pl-0 border-top align-middle">
+                            <div class="d-flex flex-wrap align-items-center" style="gap: 0.65rem;">
+                                <a href="https://www.bilibili.com/video/BV1e3411c7vc/" target="_blank" class="h6 font-weight-bold text-dark d-inline-block mb-0">
+                                    The Sun (太阳) <i class="fas fa-external-link-alt small text-primary ml-1"></i>
+                                </a>
+                                <button class="sound-switch btn btn-sm btn-outline-primary rounded-pill px-3 py-1 d-inline-flex align-items-center" aria-pressed="false" type="button" title="Play piano excerpt of The Sun (太阳)">
+                                    <span class="eq mr-2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                                    <span class="sound-label font-weight-bold">Play demo</span>
+                                </button>
+                            </div>
+                            <div class="small text-muted mt-1">Choir’s Anthem of Central University of Finance and Economics</div>
+                        </td>
+                        <td class="py-3 pr-0 border-top text-md-right align-middle">
+                            <span class="badge badge-pill badge-primary px-2 py-1">Silver Award</span>
+                            <div class="small text-muted mt-1">Beijing College Student Art Festival</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="pt-3 pb-0 pl-0 border-top align-middle">
+                            <a href="https://www.bilibili.com/video/BV1Aa411Y7c5/" target="_blank" class="h6 font-weight-bold text-dark d-inline-block mb-0">
+                                As You Wish · Dislocated Space-Time (如愿·错位时空) <i class="fas fa-external-link-alt small text-primary ml-1"></i>
+                            </a>
+                        </td>
+                        <td class="pt-3 pb-0 pr-0 border-top text-md-right align-middle">
+                            <span class="badge badge-pill badge-info px-2 py-1">Selected Work</span>
+                            <div class="small text-muted mt-1">6th China College Students Network Culture Festival</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm bg-white mt-3 mb-4">
+    <div class="card-body p-4 text-center">
+        <a href="#" data-toggle="modal" data-target="#choirPhotoModal" class="d-inline-block" title="Click to view full size">
+            <img src="{{ '/assets/images/photos/cufe-choir.jpg' | relative_url }}" alt="Choir of Central University of Finance and Economics group photo, December 2020" class="img-fluid rounded-xl shadow-sm" style="max-width: 680px; width: 100%; cursor: zoom-in;">
+        </a>
+        <p class="small text-muted mt-3 mb-0">
+            Choir of Central University of Finance and Economics (December 2020) · Click photo to enlarge
+        </p>
+    </div>
+</div>
+
+<div class="modal fade" id="choirPhotoModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+        <div class="modal-content border-0 bg-transparent">
+            <div class="modal-body p-0 text-center position-relative">
+                <button type="button" class="close text-white position-absolute" data-dismiss="modal" aria-label="Close" style="top: 12px; right: 18px; font-size: 2rem; opacity: 0.9; text-shadow: 0 2px 8px rgba(0,0,0,0.6);">&times;</button>
+                <img src="{{ '/assets/images/photos/cufe-choir.jpg' | relative_url }}" alt="CUFE Choir full size" class="img-fluid rounded-xl shadow-lg">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script id="piano-score" data-samples="{{ '/assets/audio/grand/' | relative_url }}" type="application/json">{{ site.data.sun_excerpt | jsonify }}</script>
+<script src="{{ '/assets/js/spectrum.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/piano.js' | relative_url }}" defer></script>

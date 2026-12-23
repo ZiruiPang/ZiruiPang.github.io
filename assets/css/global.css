@@ -1,0 +1,456 @@
+@charset "utf-8";
+body {
+    font-family: "Lato", sans-serif;
+    font-weight: 400;
+    padding-top: 5.0rem;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-weight: 700;
+}
+
+.card {
+    border-radius: 0.8rem!important;
+}
+
+.card-img-overlay {
+    border-radius: 0.8rem!important;
+}
+
+.rounded-xl {
+    border-radius: 0.8rem!important;
+}
+
+.rounded-xl-bottom {
+    border-bottom-right-radius: 0.8rem !important;
+    border-bottom-left-radius: 0.8rem !important;
+}
+
+.rounded-xl-top {
+    border-top-left-radius: 0.8rem !important;
+    border-top-right-radius: 0.8rem !important;
+}
+
+
+.text-profile-position {
+    font-weight: 400;
+}
+
+.text-profile-bio {
+    /* font-family: "Raleway"; */
+    font-weight: 400;
+}
+
+.navbar {
+    background-color: rgba(255, 255, 255, 0.6) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.inline-badge {
+    height: 16px;
+    vertical-align: -10%;
+    margin-right: 2px;
+    line-break: unset;
+}
+
+.no-break {
+    white-space: nowrap;
+}
+
+.cover-image {
+    width: 180px;
+    max-height: 120px;
+}
+
+.abstract-body {
+    min-height: 100px;
+}
+
+img.lazy {
+    background-image: url('images/loading.gif');
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+    background-size: 50px 50px;
+    min-height: 80px;
+}
+
+div.lazy {
+    background-image: url('images/loading.gif');
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+    background-size: 50px 50px;
+    min-height: 80px;
+}
+
+.badge-publication {
+    font-size: 100%;
+}
+
+.email-text {
+    font-family: Source Code Pro, monospace;
+}
+
+.carousel button {
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.carousel button:focus {
+    outline: none;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+.carousel-indicators button {
+    box-sizing: content-box;
+    flex: 0 1 auto;
+    width: 30px;
+    height: 3px;
+    padding: 0;
+    margin: 0 3px;
+    cursor: pointer;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    opacity: 0.5;
+    transition: opacity 0.6s ease;
+}
+
+.carousel-indicators button.active {
+    opacity: 1;
+}
+
+.carousel-indicators button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.25);
+}
+
+.carousel-control-prev:focus-visible .carousel-control-prev-icon,
+.carousel-control-next:focus-visible .carousel-control-next-icon {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carousel-indicators button {
+        transition: none;
+    }
+}
+
+
+/* --- Publication live search bar --- */
+.publication-search {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.publication-search-controls {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+.publication-search-icon {
+    color: #8a94a6;
+    margin-right: 0.5rem;
+}
+.publication-search input {
+    padding-right: 3.5rem;
+    font-size: 0.96rem;
+    background: transparent;
+}
+.publication-search input::-webkit-search-cancel-button {
+    display: none;
+}
+#publication-search-clear {
+    position: absolute;
+    right: 0;
+    font-weight: 600;
+    text-decoration: none;
+}
+mark.search-match {
+    background: #ffe58f;
+    color: #1f2328;
+    padding: 0 2px;
+    border-radius: 3px;
+}
+@media (max-width: 576px) {
+    .publication-search {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.4rem;
+    }
+}
+
+/* --- Music page: Interactive Salamander Grand Piano & Live Audio Spectrum --- */
+.signal {
+    position: absolute;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 280px;
+    opacity: 0.55;
+    -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 68%);
+    mask-image: linear-gradient(90deg, transparent 30%, #000 68%);
+}
+.signal canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    -webkit-mask-image: linear-gradient(0deg, transparent, #000 35%);
+    mask-image: linear-gradient(0deg, transparent, #000 35%);
+}
+.instrument {
+    padding: 1.35rem 1.5rem;
+    border: 1px solid #e3e8f0;
+    border-radius: 0.8rem;
+    background: linear-gradient(125deg, rgba(108, 139, 213, 0.12), rgba(255, 255, 255, 0.95));
+}
+.music-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+.eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 13px;
+}
+.eq i {
+    display: block;
+    width: 2.5px;
+    height: 4px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: height 0.2s ease;
+}
+.sound-switch[aria-pressed="true"] .eq i {
+    animation: eq-bounce 0.7s ease-in-out infinite alternate;
+}
+.sound-switch[aria-pressed="true"] .eq i:nth-child(2) { animation-delay: 0.12s; }
+.sound-switch[aria-pressed="true"] .eq i:nth-child(3) { animation-delay: 0.24s; }
+.sound-switch[aria-pressed="true"] .eq i:nth-child(4) { animation-delay: 0.16s; }
+.sound-switch[aria-pressed="true"] .eq i:nth-child(5) { animation-delay: 0.30s; }
+@keyframes eq-bounce {
+    from { height: 3px; }
+    to { height: 13px; }
+}
+.keyboard {
+    display: flex;
+    position: relative;
+    gap: 1px;
+    border: 4px solid #172436;
+    border-radius: 9px;
+    background: #142231;
+    touch-action: none;
+    user-select: none;
+}
+.keyboard button {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: clamp(108px, 14vw, 172px);
+    padding: 0 0 8px 0;
+    border: 0;
+    cursor: pointer;
+    border-radius: 0 0 5px 5px;
+    font: 12px "Source Code Pro", monospace;
+    box-shadow: inset 0 -5px 0 rgba(128, 150, 180, 0.33);
+    transition: background 0.2s;
+}
+.keyboard .white {
+    flex: 1;
+    background: linear-gradient(#cccfd8, #fff 16%, #eff4fa);
+    color: #435473;
+}
+.keyboard .black {
+    position: absolute;
+    left: var(--left);
+    transform: translateX(-50%);
+    width: 1.7%;
+    z-index: 1;
+    height: 62%;
+    background: linear-gradient(90deg, #0b111c, #2a364b 28%, #172030 95%);
+    color: #fff;
+    box-shadow: inset 0 -7px 0 #020714, 0 4px 6px rgba(7, 15, 42, 0.33);
+}
+.keyboard button:focus-visible {
+    outline: 3px solid #6391e7;
+    outline-offset: -4px;
+}
+.keyboard button.struck {
+    background: linear-gradient(#96abf5, #bceeff);
+    box-shadow: inset 0 -4px 0 #6d9ad7, 0 0 20px rgba(109, 154, 215, 0.45);
+    color: #0b1931;
+}
+.keyboard button.black.struck {
+    background: linear-gradient(#584591, #a586ff);
+    color: #fff;
+}
+@media (max-width: 760px) {
+    .instrument { padding: 1rem 0.75rem; }
+    .keyboard button { font-size: 0; }
+}
+
+/* --- Structured Academic CV Page --- */
+.academic-cv .cv-entry {
+    display: grid;
+    grid-template-columns: 155px minmax(0, 1fr);
+    gap: 1.25rem;
+}
+.academic-cv .cv-entry-full {
+    grid-template-columns: minmax(0, 1fr);
+}
+.academic-cv .cv-date {
+    padding-top: 2px;
+    font-variant-numeric: tabular-nums;
+}
+.academic-cv .cv-detail-md p {
+    margin-bottom: 0;
+}
+@media (max-width: 640px) {
+    .academic-cv .cv-entry {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.2rem;
+    }
+}
+
+
+/* --- Auto-updating Google Scholar Metrics Card --- */
+.scholar-metrics-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.25rem;
+}
+.scholar-numbers {
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+}
+.scholar-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+.scholar-stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #1f2328;
+    font-variant-numeric: tabular-nums;
+}
+.scholar-stat-label {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+.scholar-by-year {
+    min-width: 230px;
+    flex: 0 1 260px;
+}
+.scholar-year-row {
+    display: grid;
+    grid-template-columns: 38px 1fr 28px;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    font-family: "Source Code Pro", monospace;
+    color: #495057;
+    margin-bottom: 4px;
+}
+.scholar-year-row:last-child {
+    margin-bottom: 0;
+}
+.scholar-year-track {
+    display: block;
+    height: 6px;
+    background: #eef2f7;
+    border-radius: 999px;
+    overflow: hidden;
+}
+.scholar-year-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #4dabf7, #007bff);
+}
+.scholar-year-count {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+@media (max-width: 768px) {
+    .scholar-metrics-grid {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.1rem;
+    }
+    .scholar-numbers {
+        gap: 1.5rem;
+        flex-wrap: wrap;
+    }
+    .scholar-by-year {
+        width: 100%;
+        flex: none;
+    }
+}
+
+
+/* --- Homepage Research Interests Card --- */
+.research-topics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+.research-topic-item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+.research-topic-item:not(:first-child) {
+    border-left: 1px solid #eef1f5;
+    padding-left: 1.25rem;
+}
+.research-topic-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    transition: transform 0.45s ease;
+}
+.research-topic-item:hover .research-topic-icon {
+    transform: rotate(-8deg) scale(1.04);
+}
+@media (max-width: 991px) {
+    .research-topics-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .research-topic-item:not(:first-child) {
+        border-left: 0;
+        border-top: 1px solid #eef1f5;
+        padding-left: 0;
+        padding-top: 0.9rem;
+    }
+}

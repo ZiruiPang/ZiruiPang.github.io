@@ -1,0 +1,99 @@
+---
+layout: default
+title : Curriculum Vitae
+navbar_title: CV
+---
+
+<div class="card border-0 shadow-sm bg-white mt-3 mb-4">
+    <div class="card-body p-4 p-md-5 academic-cv">
+        <header class="cv-header pb-3 border-bottom">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3" style="gap: 0.75rem;">
+                <span class="text-uppercase small font-weight-bold text-primary" style="letter-spacing: 0.1em;">Curriculum Vitae</span>
+                <div class="d-flex flex-wrap" style="gap: 0.5rem;">
+                    <a class="btn btn-sm btn-primary" href="{{ '/assets/files/Zirui_Pang_CV.pdf' | relative_url }}" target="_blank" rel="noopener">
+                        <i class="fas fa-file-pdf mr-1"></i> View PDF
+                    </a>
+                    <button class="btn btn-sm btn-outline-secondary" type="button" data-toggle="collapse" data-target="#cvPdfPreview" aria-expanded="false" aria-controls="cvPdfPreview">
+                        <i class="fas fa-eye mr-1"></i> Toggle Inline PDF
+                    </button>
+                </div>
+            </div>
+
+            <h1 class="h2 font-weight-bold mb-1">
+                {{ site.data.profile.primary_name }}
+                <small class="text-muted font-weight-normal ml-1">{{ site.data.profile.secondary_name }}</small>
+            </h1>
+            <p class="text-muted mb-2">Ph.D. Student · Data Science and Analytics · Hong Kong University of Science and Technology (Guangzhou)</p>
+            <div class="small d-flex flex-wrap" style="gap: 0.4rem 1.25rem;">
+                <a href="mailto:{{ site.data.profile.email | encode_email }}"><i class="fas fa-envelope mr-1"></i>{{ site.data.profile.email }}</a>
+                <a href="https://scholar.google.com/citations?user={{ site.data.profile.gscholar }}" target="_blank"><i class="fab fa-google-scholar mr-1"></i>Google Scholar</a>
+                <a href="https://github.com/{{ site.data.profile.github }}" target="_blank"><i class="fab fa-github mr-1"></i>GitHub</a>
+                <a href="{{ site.data.profile.dblp }}" target="_blank"><i class="ai ai-dblp mr-1"></i>DBLP</a>
+                <a href="https://pangzirui.com" target="_blank"><i class="fas fa-globe mr-1"></i>pangzirui.com</a>
+            </div>
+        </header>
+
+        <div class="collapse mt-3" id="cvPdfPreview">
+            <div class="border rounded-xl overflow-hidden bg-light" style="height: 760px;">
+                <iframe src="{{ '/assets/files/Zirui_Pang_CV.pdf' | relative_url }}" title="Zirui Pang CV PDF" class="w-100 h-100 border-0"></iframe>
+            </div>
+        </div>
+
+        {% assign cv_order = "education,experience,research,publications,service,skills,languages" | split: "," %}
+        {% for sec_id in cv_order %}
+            {% assign section = site.data.cv.sections | where: "id", sec_id | first %}
+            {% if section %}
+            <section class="cv-section mt-4 pt-3 {% unless forloop.first %}border-top{% endunless %}" aria-labelledby="cv-{{ section.id }}">
+                <h5 class="text-primary font-weight-bold mb-3" id="cv-{{ section.id }}">{{ section.title.en }}</h5>
+                {% assign cv_full_width = false %}
+                {% if section.id == 'research' or section.id == 'skills' or section.id == 'languages' %}
+                    {% assign cv_full_width = true %}
+                {% endif %}
+
+                {% if section.id == 'publications' %}
+                    {% assign all_pubs = site.publications | sort: "date" | reverse %}
+                    {% for pub in all_pubs %}
+                    <div class="cv-entry mb-3">
+                        <div class="cv-date text-muted small">{{ pub.pub_date }}</div>
+                        <div class="cv-entry-body">
+                            <div class="font-weight-bold">
+                                {% if pub.links.Paper %}
+                                <a href="{{ pub.links.Paper }}" target="_blank" class="text-dark">{{ pub.title }}</a>
+                                {% else %}
+                                {{ pub.title }}
+                                {% endif %}
+                            </div>
+                            <div class="small text-muted">{% include widgets/author_list.html authors=pub.authors %}</div>
+                            <div class="small"><em>{{ pub.pub }}</em>{{ pub.pub_post }} {{ pub.pub_date }} {{ pub.pub_last }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    {% for item in section.entries %}
+                    <div class="cv-entry {% if cv_full_width %}cv-entry-full{% endif %} mb-3">
+                        {% unless cv_full_width %}
+                        <div class="cv-date text-muted small">{{ item.date.en }}</div>
+                        {% endunless %}
+                        <div class="cv-entry-body">
+                            <div class="{% unless section.plain_content %}font-weight-bold{% endunless %}">
+                                {% if item.url %}
+                                <a href="{{ item.url }}" target="_blank" class="text-dark">{{ item.title.en }}</a>
+                                {% else %}
+                                {{ item.title.en }}
+                                {% endif %}
+                            </div>
+                            {% if item.detail.en != "" %}
+                            <div class="small text-muted cv-detail-md">{{ item.detail.en | markdownify }}</div>
+                            {% endif %}
+                            {% if item.extra.en != "" %}
+                            <div class="small text-secondary">{{ item.extra.en }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% endif %}
+            </section>
+            {% endif %}
+        {% endfor %}
+    </div>
+</div>

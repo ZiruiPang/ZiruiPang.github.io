@@ -1,0 +1,52 @@
+---
+layout: default
+title : Publications
+navbar_title: Publications
+body_attr: >-
+  data-spy="scroll" data-target="#navbar-year" data-offset="100"
+---
+
+{% assign pubs_by_year = site.publications | sort: "date" | reverse | group_by_exp: "item", "item.date | date: '%Y'" %}
+
+<div class="row" id="publication-results">
+    <div class="col-12 col-lg-10">
+        <div class="card border-0 shadow-sm bg-white mt-3 mb-2">
+            <div class="card-body py-3 px-4">
+                <div class="publication-search">
+                    <div class="publication-search-controls">
+                        <i class="fas fa-search publication-search-icon" aria-hidden="true"></i>
+                        <input id="publication-query" type="search" class="form-control border-0 shadow-none" placeholder="Search by title, author, year, venue, or keyword…" autocomplete="off" aria-label="Search publications">
+                        <button id="publication-search-clear" type="button" class="btn btn-sm btn-link text-primary" hidden>Clear</button>
+                    </div>
+                    <span id="publication-search-status" class="small text-muted no-break" role="status" aria-live="polite"></span>
+                </div>
+            </div>
+        </div>
+
+        <div id="publication-search-empty" class="card border-0 shadow-sm bg-white mt-3 p-5 text-center text-muted" hidden>
+            <i class="fas fa-search mb-2" style="font-size: 1.5rem; opacity: 0.45;"></i>
+            <p class="mb-0">No matching publications. Try another keyword.</p>
+        </div>
+
+        {% for year in pubs_by_year %}
+        <div class="pub-year-group" data-year="{{ year.name }}">
+            <h2 class="pt-4 pub-year-heading" id="year-{{ year.name }}">{{ year.name }}</h2>
+            <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
+                {% for item in year.items %}
+                    {% include widgets/publication_item.html item=item hide_bottom_border=forloop.last first=forloop.first last=forloop.last %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="col-2 d-none d-lg-block">
+        <div id="navbar-year" class="nav nav-pills flex-column sticky-top" style="top: 80px">
+            {% for year in pubs_by_year %}
+            <a class="nav-link d-block pub-year-nav" data-year-nav="{{ year.name }}" href="#year-{{ year.name }}">{{ year.name }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script src="{{ '/assets/js/publication-search.js' | relative_url }}" defer></script>

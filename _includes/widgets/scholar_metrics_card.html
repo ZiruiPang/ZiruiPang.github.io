@@ -1,0 +1,52 @@
+{% assign stats = site.data.scholar %}
+{% if stats %}
+<div class="row my-3">
+    <div class="col">
+        <div class="card border-0 shadow-sm bg-white">
+            <div class="card-body py-4 px-4 px-md-5">
+                <div class="scholar-metrics-grid">
+                    <div class="scholar-brand">
+                        <a href="https://scholar.google.com/citations?user={{ stats.scholar_id | default: site.data.profile.gscholar }}" target="_blank" rel="noopener" class="h6 font-weight-bold text-primary d-inline-flex align-items-center mb-1">
+                            <i class="fab fa-google-scholar mr-2" style="font-size: 1.15rem;"></i>Google Scholar <span class="ml-1">↗</span>
+                        </a>
+                        {% if stats.updated %}
+                        <div class="small text-muted">Updated {{ stats.updated | date: "%Y-%m-%d" }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="scholar-numbers">
+                        <div class="scholar-stat">
+                            <div class="scholar-stat-value">{{ stats.citations | default: "—" }}</div>
+                            <div class="scholar-stat-label">Citations</div>
+                        </div>
+                        <div class="scholar-stat">
+                            <div class="scholar-stat-value">{{ stats.h_index | default: "—" }}</div>
+                            <div class="scholar-stat-label">h-index</div>
+                        </div>
+                        <div class="scholar-stat">
+                            <div class="scholar-stat-value">{{ stats.i10_index | default: "—" }}</div>
+                            <div class="scholar-stat-label">i10-index</div>
+                        </div>
+                    </div>
+
+                    {% assign peak = stats.year_graph | sort: 'citations' | last %}
+                    {% if peak and peak.citations > 0 %}
+                    <div class="scholar-by-year">
+                        <div class="small font-weight-bold text-dark mb-2">Citations by year</div>
+                        {% for item in stats.year_graph %}
+                        <div class="scholar-year-row">
+                            <span class="scholar-year-label">{{ item.year }}</span>
+                            <span class="scholar-year-track">
+                                <span class="scholar-year-fill" style="width: {{ item.citations | times: 100.0 | divided_by: peak.citations }}%;"></span>
+                            </span>
+                            <span class="scholar-year-count">{{ item.citations }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
