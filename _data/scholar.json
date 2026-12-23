@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-09T12:27:03Z",
+  "updated": "2026-12-23T06:56:51Z",
   "scholar_id": "L9GRttsAAAAJ",
-  "citations": 43,
-  "citations_since_2021": 43,
+  "citations": 46,
+  "citations_since_2021": 46,
   "h_index": 4,
-  "i10_index": 1,
+  "i10_index": 2,
   "year_graph": [
     {
       "year": 2025,
@@ -12,20 +12,20 @@
     },
     {
       "year": 2026,
-      "citations": 35
+      "citations": 38
     }
   ],
   "papers": [
     {
       "id": "L9GRttsAAAAJ:u5HHmVD_uO8C",
       "title": "GUARD: Generation-time LLM Unlearning via Adaptive Restriction and Detection",
-      "citations": 24,
+      "citations": 26,
       "year": 2025
     },
     {
       "id": "L9GRttsAAAAJ:qjMakFHDy7sC",
       "title": "Offside: Benchmarking unlearning misinformation in multimodal large language models",
-      "citations": 9,
+      "citations": 10,
       "year": 2026
     },
     {
@@ -45,6 +45,12 @@
       "title": "When VLMs Meet Image Classification: Test Sets Renovation via Missing Label Identification",
       "citations": 1,
       "year": 2025
+    },
+    {
+      "id": "L9GRttsAAAAJ:W7OEmFMy1HYC",
+      "title": "LEAF-OPD: Learning to Forget from Privileged Contexts via On-Policy Distillation",
+      "citations": 0,
+      "year": 2026
     },
     {
       "id": "L9GRttsAAAAJ:Tyk-4Ss8FVUC",
